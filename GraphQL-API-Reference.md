@@ -17,6 +17,8 @@ Find a course and returns it
 
 # Types
 ## <a name="Course" />Course
+
+# Inputs
 ## <a name="CourseGroup" />CourseGroup
 
 # Enums

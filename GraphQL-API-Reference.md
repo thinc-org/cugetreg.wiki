@@ -1,3 +1,11 @@
+# Table of Contents
+- [Queries](#Queries)
+- [Mutations](#Mutations)
+- [Types](#Types)
+- [Inputs](#Inputs)
+- [Enums](#Enums)
+- [Scalars](#Scalars)
+
 # Queries
 ## course 
 ```gql

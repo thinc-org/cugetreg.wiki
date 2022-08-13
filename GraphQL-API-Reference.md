@@ -1,10 +1,26 @@
 # Table of Contents
-- [Queries](#Queries)
-- [Mutations](#Mutations)
-- [Types](#Types)
-- [Inputs](#Inputs)
-- [Enums](#Enums)
-- [Scalars](#Scalars)
+- [Queries](#queries)
+  - [course](#course)
+  - [courseNos](#coursenos)
+  - [search](#search)
+- [Mutations](#mutations)
+- [Types](#types)
+  - [Course](#course-1)
+  - [ExamPeriod](#examperiod)
+  - [Period](#period)
+  - [Section](#section)
+  - [Capacity](#capacity)
+  - [Class](#class)
+  - [CourseNosOutput](#coursenosoutput)
+- [Inputs](#inputs)
+  - [CourseGroupInput](#coursegroupinput)
+  - [FilterInput](#filterinput)
+  - [PeriodRangeInput](#periodrangeinput)
+- [Enums](#enums)
+  - [StudyProgram](#studyprogram)
+  - [GenEdType](#genedtype)
+  - [DayOfWeek](#dayofweek)
+- [Scalars](#scalars)
 
 # Queries
 ## course 
@@ -12,12 +28,12 @@
 course(courseNo: String!, courseGroup: CourseGroupInput!): Course!
 ```
 Find a course and returns it
-### Type: [Course!](#Course)
+### Type: [Course!](#course-1)
 ### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | courseNo | String! | Course no. to find. |
-| courseGroup | [CourseGroupInput!](#CourseGroupInput) | The [CourseGroupInput](#CourseGroupInput) this course belongs to. |
+| courseGroup | [CourseGroupInput!](#coursegroupinput) | The [CourseGroupInput](#coursegroupinput) this course belongs to. |
 
 
 ## courseNos 
@@ -25,30 +41,30 @@ Find a course and returns it
 courseNos: CourseNosOutput
 ```
 Returns a list of all course nos.
-### Type: [CourseNosOutput!](#CourseNosOutput)
+### Type: [CourseNosOutput!](#coursenosoutput)
 
 
 ## search 
 ```gql
 search(filter: FilterInput!, courseGroup: CourseGroupInput!): [Course!]!
 ```
-Search courses using the given course filters. Supports pagination with `limit` and `offset` fields in [FilterInput](#FilterInput).
-### Type: [\[Course!\]!](#Course)
+Search courses using the given course filters. Supports pagination with `limit` and `offset` fields in [FilterInput](#filterinput).
+### Type: [\[Course!\]!](#course-1)
 ### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| filter | [FilterInput!](#FilterInput) | [Filters](#FilterInput) for searching courses. Courses are excluded from the result if it fails ANY of the filters. |
-| courseGroup | [CourseGroupInput!](#CourseGroupInput) | The [CourseGroup](#CourseGroupInput) the resulting courses must belong to. |
+| filter | [FilterInput!](#filterinput) | [Filters](#filterinput) for searching courses. Courses are excluded from the result if it fails ANY of the filters. |
+| courseGroup | [CourseGroupInput!](#coursegroupinput) | The [CourseGroup](#coursegroupinput) the resulting courses must belong to. |
 
 
 # Mutations
 
 # Types
-## <a>Course</a>
+## Course
 ### Fields
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| studyProgram | [StudyProgram!](#StudyProgram) | Study program of this course. |
+| studyProgram | [StudyProgram!](#studyprogram) | Study program of this course. |
 | semester | String! | Semester of this course. |
 | academicYear | String! | Academic year of this course. |
 | courseNo | String! | Course no. of this course. |
@@ -62,23 +78,23 @@ Search courses using the given course filters. Supports pagination with `limit` 
 | credit | Float! | Credit of this course. |
 | creditHours | String! | Credit hours of this course. |
 | courseCondition | String! | Condition for enrolling in this course. |
-| genEdType | [GenEdType!](#GenEdType) | [GenEdType](#GenEdType) of this course. If this course is not a GenEd course, the value will be `NO`. |
-| midterm | [ExamPeriod](#ExamPeriod) | Exam period for midterm. |
-| final | [ExamPeriod](#ExamPeriod) | Exam period of final. |
-| sections | [\[Section!\]!](#Section) | Sections detail of this course. |
+| genEdType | [GenEdType!](#genedtype) | [GenEdType](#genedtype) of this course. If this course is not a GenEd course, the value will be `NO`. |
+| midterm | [ExamPeriod](#examperiod) | Exam period for midterm. |
+| final | [ExamPeriod](#examperiod) | Exam period of final. |
+| sections | [\[Section!\]!](#section) | Sections detail of this course. |
 | rating | String | Average rating of this course. This value comes from all reviews for this course. |
 | courseDesc | String | **(DEPRECATED)** Use `courseDescTh` or `courseDescEn` instead. |
 
 
-## <a>ExamPeriod</a>
+## ExamPeriod
 ### Fields
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | date | String! | Date of the exam. The value is formatted as ISO8601 representation: `YYYY-MM-DDThh:mm:ss.SSSZ` |
-| period | [Period!](#Period) | [Period](#Period) of the exam.  |
+| period | [Period!](#period) | [Period](#period) of the exam.  |
 
 
-## <a>Period</a>
+## Period
 ### Fields
 | Name | Type | Description |
 | ---- | ---- | ----------- |
@@ -86,19 +102,19 @@ Search courses using the given course filters. Supports pagination with `limit` 
 | end | String! | End time of the period. Format is `xx:xx`. |
 
 
-## <a>Section</a>
+## Section
 ### Fields
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | sectionNo | String! | Number of this section. |
 | closed | Boolean! | True if this section is closed. False, otherwise. |
-| capacity | [Capacity!](#Capacity) | [Capacity](#Capacity) of this section. |
+| capacity | [Capacity!](#capacity) | [Capacity](#capacity) of this section. |
 | note | String | Note of this section. |
-| classes | [\[Class!\]!](#Class) | List of [Classes](#Class) in this section. |
-| genEdType | [GenEdType!](#GenEdType) | [GenEdType](#GenEdType) of this section. If this section is not classified as GenEd, the value will be `NO`. |
+| classes | [\[Class!\]!](#class) | List of [Classes](#class) in this section. |
+| genEdType | [GenEdType!](#genedtype) | [GenEdType](#genedtype) of this section. If this section is not classified as GenEd, the value will be `NO`. |
 
 
-## <a>Capacity</a>
+## Capacity
 ### Fields
 | Name | Type | Description |
 | ---- | ---- | ----------- |
@@ -106,19 +122,19 @@ Search courses using the given course filters. Supports pagination with `limit` 
 | max | Int! | Maximum number of students this course can take. |
 
 
-## <a>Class</a>
+## Class
 ### Fields
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | type | String! | Type of this class.
-| dayOfWeek | [DayOfWeek](#DayOfWeek) | [DayOfWeek](#DayOfWeek) in which this class is taught. |
-| period | [Period](#Period) | [Period](#Period) in which this class is taught. |
+| dayOfWeek | [DayOfWeek](#dayofweek) | [DayOfWeek](#dayofweek) in which this class is taught. |
+| period | [Period](#period) | [Period](#period) in which this class is taught. |
 | building | String | Building in which this class is taught. |
 | room | String | Room in which this class is taught. |
 | teachers | [String!]! | List of teachers that teach this class. |
 
 
-## <a>CourseNosOutput</a>
+## CourseNosOutput
 ### Fields
 | Name | Type | Description |
 | ---- | ---- | ----------- |
@@ -128,28 +144,28 @@ Search courses using the given course filters. Supports pagination with `limit` 
 
 
 # Inputs
-## <a>CourseGroupInput</a>
+## CourseGroupInput
 ### Input fields
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| studyProgram | [StudyProgram!](#StudyProgram) | [StudyProgram](#StudyProgram) of this course. |
+| studyProgram | [StudyProgram!](#studyprogram) | [StudyProgram](#studyprogram) of this course. |
 | semester | String! | Semester of this Course. |
 | academicYear | String! | Academic year of this course. |
 
 
-## <a>FilterInput</a>
+## FilterInput
 ### Input fields
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | keyword | String | Keyword to search for courses. This filter is passed IF any of  `courseNo`, `abbrName`, `courseNameTh`, or `courseNameEn` contains the keyword as a substring (except for `courseNo` which checks if value **starts with** the keyword). |
-| genEdTypes | [\[GenEdType!\]](#GenEdType) | List of [GenEdTypes](#GenEdType). This filter is passed IF the course's `genEdType` matches ANY of the [GenEdTypes](#GenEdType) in the list. |
-| dayOfWeeks | [\[DayOfWeek!\]](#DayOfWeek) | List of [DayOfWeeks](#DayOfWeek). This filter is passed IF ANY of the course's sections have class in ANY of the [DayOfWeeks](#DayOfWeek) in the list. |
-| periodRange | [PeriodRangeInput](#PeriodRangeInput) | Range of the classes' period. This filter is passed IF ANY of the course's sections have class that intersects with the [periodRange](#PeriodRangeInput). |
+| genEdTypes | [\[GenEdType!\]](#genedtype) | List of [GenEdTypes](#genedtype). This filter is passed IF the course's `genEdType` matches ANY of the [GenEdTypes](#genedtype) in the list. |
+| dayOfWeeks | [\[DayOfWeek!\]](#dayofweek) | List of [DayOfWeeks](#dayofweek). This filter is passed IF ANY of the course's sections have class in ANY of the [DayOfWeeks](#dayofweek) in the list. |
+| periodRange | [PeriodRangeInput](#periodrangeinput) | Range of the classes' period. This filter is passed IF ANY of the course's sections have class that intersects with the [periodRange](#periodrangeinput). |
 | limit | Int | Number of courses to return in this query. Used for pagination. |
 | offset | Int | Number of courses to skip through. Used for pagination. |
 
 
-## <a>PeriodRangeInput</a>
+## PeriodRangeInput
 ### Input fields
 | Name | Type | Description |
 | ---- | ---- | ----------- |
@@ -157,7 +173,7 @@ Search courses using the given course filters. Supports pagination with `limit` 
 | end | String! | End time of the range. Format is `xx:xx`. |
 
 # Enums
-## <a>StudyProgram</a>
+## StudyProgram
 ### Values
 | Name | Description |
 | ---- | ----------- |
@@ -166,7 +182,7 @@ Search courses using the given course filters. Supports pagination with `limit` 
 | I | International (ทวิภาค-นานาชาติ) |
 
 
-## <a>GenEdType</a>
+## GenEdType
 ### Values
 | Name | Description |
 | ---- | ----------- |
@@ -176,7 +192,7 @@ Search courses using the given course filters. Supports pagination with `limit` 
 | IN | Interdisciplinary (สหศึกษา) |
 | NO | Not GenEd |
 
-## <a>DayOfWeek</a>
+## DayOfWeek
 | Name | Description |
 | ---- | ----------- |
 | MO | Monday |

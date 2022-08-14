@@ -1,4 +1,5 @@
 # Overview
+- [Introduction](https://github.com/thinc-org/cugetreg-frontend/wiki)
 - [Existing Features](https://github.com/thinc-org/cugetreg-frontend/wiki/Existing-Features)
 - [Contribution Guidelines](https://github.com/thinc-org/cugetreg-frontend/wiki/Contribution-Guides)
 

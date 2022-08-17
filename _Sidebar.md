@@ -9,4 +9,5 @@
 - [Theming](https://github.com/thinc-org/cugetreg-frontend/wiki/Theming)
 
 # Backend API Reference
+- [REST API](https://github.com/thinc-org/cugetreg-frontend/wiki/REST-API-Reference)
 - [GraphQL API](https://github.com/thinc-org/cugetreg-frontend/wiki/GraphQL-API-Reference)

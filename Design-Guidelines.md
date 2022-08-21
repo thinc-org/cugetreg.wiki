@@ -13,7 +13,7 @@ Wiki หน้านี้มีไว้เพื่อบันทึกหล
   - [การใช้สีเพื่อบอกข้อมูล](#การใช้สีเพื่อบอกข้อมูล)
     - [Error](#error)
     - [Info](#info)
-    - [Success & Failure](#success-&-failure)
+    - [Positive & Negative](#positive-&-negative)
 - [ส่วนประกอบของ Component ต่างๆ](#ส่วนประกอบของ-component-ต่างๆ)
 - [ระบบ Grid และ Spacing](#ระบบ-grid-และ-spacing)
 - [Clickability](#clickability)
@@ -37,7 +37,7 @@ CU Get Reg มีสี Accent/Highlight ทั้งหมด 9 สี ได�
 
 ยกเว้นสี Yellow ที่มีการเลือกใช้ต่างออกไปเพื่อให้อ่านข้อความได้ ดังนี้
 - 100: Light Variant
-- 700: Medium Variant
+- 500: Medium Variant
 - 900: Dark Variant
 
 (อ้างอิงโค้ดสีจาก [Figma](https://www.figma.com/file/yC4uoqnGAXQPPmysRu3Cjf/CU-Get-Reg?node-id=3306%3A19525) เท่านั้น)
@@ -55,10 +55,10 @@ CU Get Reg มีสี Accent/Highlight ทั้งหมด 9 สี ได�
 
 #### ตัวอย่างการใช้สี
 - GenEd Chip ใช้ที่ Card ต่างๆ, Course Cart เป็นต้น
-- ที่ `og:image` (ภาพที่ปรากฎเมื่อแชร์ลิงก์ทางข้อความและสื่อโซเชียล) ของหน้า Course Detail
+- ที่ `og:image` (ภาพ Thumbnail ที่ปรากฎเมื่อแชร์ลิงก์ทางข้อความและสื่อโซเชียล) ของหน้า Course Detail
 - ในตารางเรียน วิชาที่เป็น GenEd จะมีสี default เป็นสีประจำหมวดนั้นๆ (ปัจจุบันผู้ใช้สามารถเปลี่ยนสีได้)
 
-![Color As Communication - GenEd](https://user-images.githubusercontent.com/57129145/185791703-18c8f84c-e649-408d-996c-db7ca56923b4.png)
+![Color As Communication - GenEd](https://user-images.githubusercontent.com/57129145/185797630-d7ee1eee-c0f8-476c-9ae2-a5436d5385a7.png)
 
 ### วันในสัปดาห์
 ใช้สีตามวันในสัปดาห์ของคนไทย
@@ -74,7 +74,7 @@ CU Get Reg มีสี Accent/Highlight ทั้งหมด 9 สี ได�
 
 #### ตัวอย่างการใช้สี
 - Day Chip ใช้ที่ Card ต่างๆ
-- ที่ `og:image` (ภาพที่ปรากฎเมื่อแชร์ลิงก์ทางข้อความและสื่อโซเชียล) ของหน้า Course Detail
+- ที่ `og:image` (ภาพ Thumbnail ที่ปรากฎเมื่อแชร์ลิงก์ทางข้อความและสื่อโซเชียล) ของหน้า Course Detail
 
 ![Color As Communication - Day of Week](https://user-images.githubusercontent.com/57129145/185791710-9b8ace0f-f6ae-4e80-a9d2-c8fcc0c18fa8.png)
 
@@ -86,14 +86,23 @@ CU Get Reg มีสี Accent/Highlight ทั้งหมด 9 สี ได�
 
 ## การใช้สีเพื่อบอกข้อมูล
 ### Error
+ใช้ Red สำหรับแสดงข้อมูลเมื่อเกิดข้อผิดพลาด ไม่สำเร็จ ไม่อนุญาต เป็นต้น
+#### ตัวอย่างการใช้สี
+![Color As Communication - Error](https://user-images.githubusercontent.com/57129145/185797644-12354b0e-6957-4f20-832d-d2193d1dd059.png)
+
 ### Info
-### Success & Failure
+ใช้ Blue สำหรับการแสดงข้อมูลที่เป็นการแจ้งให้ทราบ
+#### ตัวอย่างการใช้สี
+![Color As Communication - Info](https://user-images.githubusercontent.com/57129145/185797844-e9a8b2ac-1f41-4096-934b-910959486c06.png)
+
+### Positive & Negative
+- ใช้ Green กับข้อมูลและ action ในทาง Positive: การทำสำเร็จ ว่าง หรือการทำได้
+- ใช้ Red กับข้อมูลและ action ในทาง Negative: การลบ การทำลาย เต็ม ปิด หรือการทำไม่ได้
+#### ตัวอย่างการใช้สี
 
 ## การใช้สี Accent โดยที่ไม่ได้ต้องการสื่อความหมายใดเป็นพิเศษ
-- บนเว็บไซต์ให้ใช้สี Secondary (Yellow) เป็นหลัก 
-- ในสื่อกราฟิกอาจพิจารณาใช้สีอื่นๆ เพื่อความสดใส ให้ตัดสินใจเป็นกรณีไป
-
-TODO image
+- **บนเว็บไซต์** ให้ใช้สี Secondary (Yellow) เป็นหลัก 
+- **ในสื่อกราฟิก** อาจพิจารณาใช้สีอื่นๆ เพื่อความสดใส ให้ตัดสินใจเป็นกรณีไป
 
 # ส่วนประกอบของ Component ต่างๆ
 ## Card

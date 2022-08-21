@@ -15,7 +15,24 @@ Wiki หน้านี้มีไว้เพื่อบันทึกหล
     - [Info](#info)
     - [Positive & Negative](#positive-&-negative)
 - [ส่วนประกอบของ Component ต่างๆ](#ส่วนประกอบของ-component-ต่างๆ)
+  - [Card](#card)
+    - [Course Card](#course-card) (Course Search Page)
+    - [Sec Card](#sec-card) (Course Detail Page)
+    - [Selected Course Card](#selected-course-card) (Course Schedule Page)
+  - [Chip](#chip)
+    - [Outlined](#outlined)
+    - [Filled](#filled)
+  - [Dialog/Modal](#dialog)
+    - [Course Cart](#course-cart)
+    - [Search Filter](#search-filter) (Mobile)
+  - [Schedule](#schedule)
+    - [Subject in Schedule](#subject-in-schedule)
+    - [Exam Card](#exam-card)
 - [ระบบ Grid และ Spacing](#ระบบ-grid-และ-spacing)
+  - [Desktop Layout](#desktop-layout)
+  - [Mobile Layout](#mobile-layout)
+  - [Card Padding](#card-padding)
+  - [Dialog Padding](#dialog-padding)
 - [Clickability](#clickability)
 
 # การใช้สีเพื่อสื่อความหมาย
@@ -99,6 +116,7 @@ CU Get Reg มีสี Accent/Highlight ทั้งหมด 9 สี ได�
 - ใช้ Green กับข้อมูลและ action ในทาง Positive: การทำสำเร็จ ว่าง หรือการทำได้
 - ใช้ Red กับข้อมูลและ action ในทาง Negative: การลบ การทำลาย เต็ม ปิด หรือการทำไม่ได้
 #### ตัวอย่างการใช้สี
+![Color As Communication - Positive   Negative](https://user-images.githubusercontent.com/57129145/185803489-1ecb41ba-a931-41e2-a5ca-c7255480e46c.png)
 
 ## การใช้สี Accent โดยที่ไม่ได้ต้องการสื่อความหมายใดเป็นพิเศษ
 - **บนเว็บไซต์** ให้ใช้สี Secondary (Yellow) เป็นหลัก 
@@ -106,11 +124,47 @@ CU Get Reg มีสี Accent/Highlight ทั้งหมด 9 สี ได�
 
 # ส่วนประกอบของ Component ต่างๆ
 ## Card
+### Course Card
+### Sec Card 
+### Selected Course Card
+
 ## Chip
+### Outlined
+### Filled
+
 ## Dialog
+### Course Cart
+### Search Filter 
+บน Mobile จะเป็น Dialog
+
 ## Schedule
+### Subject in Schedule
+### Exam Card
 
 # ระบบ Grid และ Spacing
+เป็น 8dp grid (Grid ที่ขนาดและการจัดวางทุกอย่างเป็นพหุคูณของ 8dp/px) แบบไม่เคร่งมากนัก เนื้อความใน Card หรือ Component ต่างๆ อาจไม่ตรง Grid ได้
+
+## Desktop Layout
+- 12 column grid
+- Gutter (ระยะระหว่างคอลัมน์) 32px
+- Margin (ระยะซ้ายขวาข้างๆ คอลัมน์) 216px
+
+![image](https://user-images.githubusercontent.com/57129145/185803777-cdb9d2a3-e28e-4f9e-a5df-e1831d438a8b.png)
+
+## Mobile Layout
+- 12 Column Grid
+- Gutter (ระยะระหว่างคอลัมน์) 8px
+- Margin (ระยะซ้ายขวาข้างๆ คอลัมน์) 16px
+
+![image](https://user-images.githubusercontent.com/57129145/185804319-6dba480b-bd41-494c-b5d2-e80ba985a0b1.png)
+
+## Card Padding
+- Horizontal padding 32px
+- Vertical padding 24px / 32px
+
+## Dialog Padding
+- Horizontal padding 24px
+- Vertical padding 32px (Desktop) / 16px (Mobile)
 
 # Clickability
 - บริเวณที่กดได้ (Touch target) ควรมีขนาดอย่างน้อย 48px x 48px เพื่อให้นิ้วสามารถกดได้บน Mobile

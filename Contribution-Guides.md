@@ -192,14 +192,14 @@ flowchart TD
     schema --> cugetreg-web
     schema --> cugetreg-api
     schema --> cugetreg-scraper
-    schema --> cugetreg-admin
+    schema --> cugetreg-admin-web
     utils --> cugetreg-web
     utils --> cugetreg-api
     utils --> cugetreg-scraper
-    utils --> cugetreg-admin
+    utils --> cugetreg-admin-web
     material-ui --> react-mui-ui
     react-mui-ui --> cugetreg-web
-    react-mui-ui --> cugetreg-admin
+    react-mui-ui --> cugetreg-admin-web
     cugetreg-computation
 ```
 

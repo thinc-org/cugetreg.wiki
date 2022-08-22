@@ -10,7 +10,7 @@
   - [Computation](#computation)
   - [Admin](#admin)
 - [Generate new Application](#generate-new-application)
-- [Git Commit Guildline](#git-commit-guildline)
+- [Git Commit Guideline](#git-commit-guideline)
 - [Project Structure](#project-structure)
   - [App](#app)
   - [Libs](#libs)
@@ -134,7 +134,7 @@ nx run cugetreg-api:docker-build
 - NextJS https://nx.dev/packages/next
 - AngularJS: https://nx.dev/packages/angular
 
-# Git Commit Guildline
+# Git Commit Guideline
 
 เร็ว ๆ นี้
 

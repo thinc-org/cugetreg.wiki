@@ -1,4 +1,4 @@
-# Contribution Guides <!-- omit in toc -->
+# Contribution Guide <!-- omit in toc -->
 
 # Table of Contents <!-- omit in toc -->
 

@@ -39,7 +39,7 @@ pnpm install
 ```
 
 ## สำหรับ MacOS 
-ถ้าใครเจอ error เกี่ยวกับ canvas หรือ gyp ให้ run command ต่อไปนี้
+ถ้าใครเจอ error เกี่ยวกับ `canvas` หรือ `gyp` ให้ run command ต่อไปนี้
 
 ```bash
 brew install pkg-config cairo pango libpng jpeg giflib librsvg

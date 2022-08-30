@@ -38,6 +38,15 @@ git clone https://github.com/thinc-org/cugetreg.git
 pnpm install
 ```
 
+## สำหรับ MacOS 
+ถ้าใครเจอ error เกี่ยวกับ canvas หรือ gyp ให้ run command ต่อไปนี้
+
+```bash
+brew install pkg-config cairo pango libpng jpeg giflib librsvg
+```
+
+# How to run
+
 ใน Project นี้เราได้ใช้ [Nx](https://nx.dev/) เป็นเครื่องมือหลักในการจัดการ application หลาย ๆ อย่าง ทั้ง Frontend, Backend และอื่น ๆ
 
 ในแต่ละ `apps` ให้ทำการสร้าง `.env.local` ก่อน โดยดูสิ่งที่ต้องใส่ได้จาก `.env.template`

@@ -17,6 +17,15 @@ The K8S API Server endpoint is exposed at `https://kube.cugetreg.com`. The API i
 [OIDC Token](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#openid-connect-tokens)
 provided by CGR's OIDC provider (Authentik) at `https://auth.frontier.cugetreg.com` running inside the cluster itself. 
 
+The authentication flow is as followed:
+
+1. kube-login is triggered by kubectl command
+2. It launch CGR's Authentik in your browser
+3. CGR's Authentik return OIDC token containing groups membership
+4. Token is presented to Kube API Server. Kube API look at groups membership and determine roles
+
+the cluster contains ClusterRoleBinding for those in Authentik group `kube-admin` to bind with role `cluster-admin`.
+
 To access the cluster one must:
 
 1. Have Authentik credential and be a member of the `kube-admin` Authentik group.

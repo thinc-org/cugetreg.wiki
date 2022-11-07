@@ -8,23 +8,6 @@ then you might need to access CGR's K8S cluster.
 
 This document will guide you through the process of gaining access to the cluster.
 
-Some Background
---------------------
-
-CU Get Reg uses [K3S](https://k3s.io/) hosted on Reg Chula's single VM to provides K8S functionalities.
-
-The K8S API Server endpoint is exposed at `https://kube.cugetreg.com`. The API is set-up to accept 
-[OIDC Token](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#openid-connect-tokens)
-provided by CGR's OIDC provider (Authentik) at `https://auth.frontier.cugetreg.com` running inside the cluster itself. 
-
-The authentication flow is as followed:
-
-1. kube-login is triggered by kubectl command
-2. It launch CGR's Authentik in your browser
-3. CGR's Authentik return OIDC token containing groups membership
-4. Token is presented to Kube API Server. Kube API look at groups membership and determine roles
-
-the cluster contains ClusterRoleBinding for those in Authentik group `kube-admin` to bind with role `cluster-admin`.
 
 To access the cluster one must:
 
@@ -93,6 +76,25 @@ In case that GitHub is down, Authentik is down, or other authentication failure.
 There exist a kubeconfig named `k3s.yaml` which contains X509 certificate capable of authenticating against API Server without going though OIDC flow.
 
 You can also do `sudo kubectl` inside the CGR's Server is you have Root access.
+
+Implementation Detail
+--------------------
+
+CU Get Reg uses [K3S](https://k3s.io/) hosted on Reg Chula's single VM to provides K8S functionalities.
+
+The K8S API Server endpoint is exposed at `https://kube.cugetreg.com`. The API is set-up to accept 
+[OIDC Token](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#openid-connect-tokens)
+provided by CGR's OIDC provider (Authentik) at `https://auth.frontier.cugetreg.com` running inside the cluster itself. 
+
+The authentication flow is as followed:
+
+1. kube-login is triggered by kubectl command
+2. It launch CGR's Authentik in your browser
+3. CGR's Authentik return OIDC token containing groups membership
+4. Token is presented to Kube API Server. Kube API look at groups membership and determine roles
+
+the cluster contains ClusterRoleBinding for those in Authentik group `kube-admin` to bind with role `cluster-admin`.
+
 
 Todo
 --------------------

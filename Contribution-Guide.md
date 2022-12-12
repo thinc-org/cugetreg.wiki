@@ -38,6 +38,8 @@ git clone https://github.com/thinc-org/cugetreg.git
 pnpm install
 ```
 
+เพื่อให้เกิดปัญหาน้อยที่สุด แนะนำให้ใช้ node 16 LTS (lts/gallium)
+
 ## สำหรับ MacOS 
 ถ้าใครเจอ error เกี่ยวกับ `canvas` หรือ `gyp` ให้ run command ต่อไปนี้
 
@@ -71,10 +73,10 @@ nx run-many --target=docker-build --parallel
 
 > Service สำหรับ serve หน้าเว็บหลักให้ผู้ใช้ทั่วไป
 
-สำหรับ Frontend Web Developer, app หลักจะอยู่ใน `apps/cugetreg-web` สามารถเริ่ม run Application ด้วย
+สำหรับ Frontend Web Developer, app หลักจะอยู่ใน `apps/web` สามารถเริ่ม run Application ด้วย
 
 ```bash
-nx run cugetreg-web:serve
+nx run web:serve
 ```
 
 โดย Application จะรันบน [localhost:4200](http://localhost:4200)
@@ -82,13 +84,13 @@ nx run cugetreg-web:serve
 สามรถรัน Test ด้วยคำสั่ง
 
 ```bash
-nx run cugetreg-web:test
+nx run web:test
 ```
 
 และ Build Docker image โดยคำสั่ง
 
 ```bash
-nx run cugetreg-web:docker-build
+nx run web:docker-build
 ```
 
 ## API
@@ -97,10 +99,10 @@ nx run cugetreg-web:docker-build
 
 ก่อนอื่นตั้งค่า `.env.local` ก่อน
 
-สำหรับ Backend Developer, app หลักจะอยู่ใน `apps/cugetreg-api` สามารถเริ่ม run Application ด้วย
+สำหรับ Backend Developer, app หลักจะอยู่ใน `apps/api` สามารถเริ่ม run Application ด้วย
 
 ```bash
-nx run cugetreg-api:serve
+nx run api:serve
 ```
 
 โดย Application จะรันบน [localhost:3333](http://localhost:3333)
@@ -108,13 +110,13 @@ nx run cugetreg-api:serve
 สามรถรัน Test ด้วยคำสั่ง
 
 ```bash
-nx run cugetreg-api:test
+nx run api:test
 ```
 
 และ Build Docker image โดยคำสั่ง
 
 ```bash
-nx run cugetreg-api:docker-build
+nx run api:docker-build
 ```
 
 ## Scraper
@@ -154,15 +156,16 @@ nx run cugetreg-api:docker-build
 ```tree
 workspace
 ├── apps
-│   ├── cugetreg-api
-│   ├── cugetreg-web
-│   ├── cu-scraper
-│   ├── cugetreg-computation
-│   └── cugetreg-admin-web
+│   ├── api
+│   ├── web
+|   ├── web-e2e (not implemented)
+│   ├── scraper (planned)
+│   ├── computation (planned)
+│   └── admin-web (planned)
 ├── libs
-│   ├── react-mui-ui
-│   ├── utils
-│   └── schema
+|   ├── codegen
+|   ├── course-utils
+│   └── react-ui (coming soon)
 └── tools
 ```
 
@@ -170,11 +173,12 @@ workspace
 
 จะเป็นที่ที่เอาไว้รวม source code ส่วนที่เป็น application ทั้งหมดของ CU Get Reg ได้แก่
 
-1. `cugetreg-web` เป็น service ที่ใช้สำหรับ serve หน้าเว็บให้ผู้ใช้ทั่วไป
-2. `cugetreg-api` เป็น service ที่ใช้สำหรับ provide API ทั้ง course, review และ user
-3. `cu-scraper` เป็น service ที่ใช้สำหรับดึงข้อมูลจาก Reg Chula ด้วยวิธีการ scrape
-4. `cugetreg-computation` เป็น service ที่ใช้สำหรับ การคำนวณระบบ Recommendation
-5. `cugetreg-admin-web` เป็น service ที่ใช้สำหรับผู้ดูแลระบบเบื้องหลัง
+1. `web` เป็น service ที่ใช้สำหรับ serve หน้าเว็บให้ผู้ใช้ทั่วไป
+2. `web-e2e` เป็น code สำหรับทำ E2E Test ซึ่งตอนนี้ยังไม่ได้ implement
+3. `api` เป็น service ที่ใช้สำหรับ provide API ทั้ง course, review และ user
+4. `scraper` เป็น service ที่ใช้สำหรับดึงข้อมูลจาก Reg Chula ด้วยวิธีการ scrape
+5. `computation` เป็น service ที่ใช้สำหรับ การคำนวณระบบ Recommendation
+6. `admin-web` เป็น service ที่ใช้สำหรับผู้ดูแลระบบเบื้องหลัง
 
 ## Libs
 
@@ -182,9 +186,9 @@ workspace
 
 จะเป็น source code ของส่วนที่เป็น library ที่สามารถแชร์ระหว่าง Application ได้
 
-1. `react-mui-ui` เป็น library ที่ใช้สำหรับการจัดการ UI ของ CU Get Reg Web ซึ่งใช้ [Material UI v5](https://mui.com/) เป็นหลัก
-2. `utils` เป็น library ที่ใช้สำหรับเก็บรวมรวบ utils ทั้งหมดที่ใช้ร่วมกัน
-3. `schema` เป็น library สำหรับเก็บ type / schema / model / interface ที่สามารถแชร์ระหว่าง Application ได้
+1. `codegen` เป็น library ที่ใช้ในการ generate type เพื่อให้ frontend (apps/web) สามารถใช้งาน GraphQL ได้โดย type safe
+2. `course-utils` เป็น library ที่ใช้สำหรับเก็บรวมรวบ utils ที่เกียวกับ course เช่นข้อมูลคณะ type ต่าง ๆ
+3. `react-ui` เป็น library ที่ใช้สำหรับการจัดการ UI ของ CU Get Reg Web ซึ่งใช้ [Material UI v5](https://mui.com/) เป็นหลัก
 
 > ทั้งนี้ในส่วนของ UI เหตุผลที่ต้องแยกออกเป็น library เพื่อทำ shared ui ระหว่าง application และยังสามารถ clone ui library ใหม่ที่ใช้ ui library อื่นเป็นหลักแทนได้เช่น Tailwind
 
@@ -198,20 +202,19 @@ workspace
 
 ```mermaid
 flowchart TD
-    schema --> cugetreg-web
-    schema --> cugetreg-api
-    schema --> cugetreg-scraper
-    schema --> cugetreg-admin-web
-    utils --> cugetreg-web
-    utils --> cugetreg-api
-    utils --> cugetreg-scraper
-    utils --> cugetreg-admin-web
-    material-ui --> react-mui-ui
-    react-mui-ui --> cugetreg-web
-    react-mui-ui --> cugetreg-admin-web
-    cugetreg-computation
+    codegen --> web
+    api -.-> codegen
+    codegen --> scraper
+    codegen --> admin-web
+    course-utils --> web
+    course-utils --> scraper
+    course-utils --> admin-web
+    material-ui -.-> react-ui
+    react-ui --> web
+    react-ui --> admin-web
+    computation
 ```
 
-> cugetreg-computation เขียนด้วยภาษา Python จิงไม่สามารถแชร์อะไรได้
+> computation เขียนด้วยภาษา Python จึงไม่สามารถแชร์อะไรได้
 
-> react-mui-ui จะ import จาก material ui อีกที ซึ่งทำหน้าที่เป็น UI Adaptor หากในอนาคตไม่อยากใช้ material ui แล้ว แทนที่จะไปไล่แก้ทั้ง Applications ให้มาแก้ที่ react-mui-ui แทน
+> react-ui จะ import จาก material ui อีกที ซึ่งทำหน้าที่เป็น UI Adaptor หากในอนาคตไม่อยากใช้ material ui แล้ว แทนที่จะไปไล่แก้ทั้ง Applications ให้มาแก้ที่ react-mui-ui แทน

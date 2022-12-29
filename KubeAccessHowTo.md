@@ -21,6 +21,7 @@ Authenticating with Authentik
 
 1. Go to [CGR's Staff Login Page](https://auth.internal.cugetreg.com/)
 2. Press **GitHub Logo** to login with a GitHub account.
+3. If this is your first time, then log-out and log-in again.
 
 Setting Up `kubectl`
 --------------------

@@ -11,7 +11,7 @@ This document will guide you through the process of gaining access to the cluste
 
 To access the cluster one must:
 
-1. Have Authentik credential and be a member of the `kube-admin` Authentik group.
+1. Be a member of `thinc-org/cugetreg-infra` GitHub Team.
 2. Installed and setup [kubelogin](https://github.com/int128/kubelogin) to authenticate `kubectl` command.
 
 The following sections will guide you through this process.
@@ -19,11 +19,8 @@ The following sections will guide you through this process.
 Authenticating with Authentik
 --------------------
 
-1. Go to [CGR's Staff Login Page](https://auth.frontier.cugetreg.com/)
-2. Press GitHub Logo to login with a GitHub account. (We only care about e-mail currently, no Thinc-org membership nor team membership necessary)
-3. Ask someone on CGR's Infra Team to
-    1. Go to Authentik Admin Console
-    2. Open Directory > Groups > kube-admin > edit > Add member
+1. Go to [CGR's Staff Login Page](https://auth.cugetreg.com/)
+2. Press **GitHub Logo** to login with a GitHub account.
 
 Setting Up `kubectl`
 --------------------
@@ -77,6 +74,13 @@ There exist a kubeconfig named `k3s.yaml` which contains X509 certificate capabl
 
 You can also do `sudo kubectl` inside the CGR's Server is you have Root access.
 
+Revoking Permission
+--------------------
+
+To remove someone from group permission, first remove them from GitHub group, then remove them from Authentik's Directory.
+
+Removing just either of them will not work!
+
 Implementation Detail
 --------------------
 
@@ -93,7 +97,7 @@ The authentication flow is as followed:
 3. CGR's Authentik return OIDC token containing groups membership
 4. Token is presented to Kube API Server. Kube API look at groups membership and determine roles
 
-the cluster contains ClusterRoleBinding for those in Authentik group `kube-admin` to bind with role `cluster-admin`.
+the cluster contains ClusterRoleBinding for those in Authentik group `cugetreg-infra` to bind with role `cluster-admin`.
 
 
 Todo

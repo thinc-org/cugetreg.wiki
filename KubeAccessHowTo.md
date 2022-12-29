@@ -51,7 +51,7 @@ users:
       args:
       - oidc-login
       - get-token
-      - --oidc-issuer-url=https://auth.cugetreg.com/application/o/kube-login/
+      - --oidc-issuer-url=https://auth.internal.cugetreg.com/application/o/kube-login/
       - --oidc-client-id=3d5e451eed977426857e466a95e49c8ad67650f6
       - --oidc-extra-scope=profile
       - --insecure-skip-tls-verify

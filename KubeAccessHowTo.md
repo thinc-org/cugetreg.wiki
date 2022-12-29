@@ -33,7 +33,7 @@ apiVersion: v1
 clusters:
 - cluster:
     certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJkakNDQVIyZ0F3SUJBZ0lCQURBS0JnZ3Foa2pPUFFRREFqQWpNU0V3SHdZRFZRUUREQmhyTTNNdGMyVnkKZG1WeUxXTmhRREUyTmpJNE56WXpPRGd3SGhjTk1qSXdPVEV4TURZd05qSTRXaGNOTXpJd09UQTRNRFl3TmpJNApXakFqTVNFd0h3WURWUVFEREJock0zTXRjMlZ5ZG1WeUxXTmhRREUyTmpJNE56WXpPRGd3V1RBVEJnY3Foa2pPClBRSUJCZ2dxaGtqT1BRTUJCd05DQUFSbnV1SUR1a2k1NWlWd2k3YVJkUC9MdjNVTGdZS3BxV1QxTzZuQW85WkkKNTJUdXNZVWorWE9TMFZIdDdNbkxQK01QTzBCVGlCcGtBMkVUa1QxWGMwbVRvMEl3UURBT0JnTlZIUThCQWY4RQpCQU1DQXFRd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlZIUTRFRmdRVUMzYlRrTFgxSW5qaW5YMGZiZ1pvCndjcXZCNjB3Q2dZSUtvWkl6ajBFQXdJRFJ3QXdSQUlnYU9VdzJ2UWlYK2xiMFY5N1A5VVhiYmlnWUNrRkRaOU0KRUxFTS9IaUk5b2tDSUdxQjdLaVlZV1VBMElXQUdwK3RWVTBWdHBITThiNkRzWUFjSlhJQ294NlgKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-    server: https://kube.cugetreg.com
+    server: https://kube.internal.cugetreg.com
   name: default
 contexts:
 - context:
@@ -51,7 +51,7 @@ users:
       args:
       - oidc-login
       - get-token
-      - --oidc-issuer-url=https://auth.frontier.cugetreg.com/application/o/kube-login/
+      - --oidc-issuer-url=https://auth.cugetreg.com/application/o/kube-login/
       - --oidc-client-id=3d5e451eed977426857e466a95e49c8ad67650f6
       - --oidc-extra-scope=profile
       - --insecure-skip-tls-verify

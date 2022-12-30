@@ -16,13 +16,6 @@ To access the cluster one must:
 
 The following sections will guide you through this process.
 
-Authenticating with Authentik
---------------------
-
-1. Go to [CGR's Staff Login Page](https://auth.internal.cugetreg.com/)
-2. Press **GitHub Logo** to login with a GitHub account.
-3. If this is your first time, then log-out and log-in again.
-
 Setting Up `kubectl`
 --------------------
 
@@ -63,7 +56,8 @@ users:
 
 This will setup a proper OIDC flow.
 
-3. Now, try `kubectl get nodes`. You should see login page.
+3. **Done**
+4. Now, try `kubectl get nodes`. You should see login page.
 
 
 Emergency Kubernetes Access

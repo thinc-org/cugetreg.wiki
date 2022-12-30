@@ -11,3 +11,9 @@
 # Backend API Reference
 - [REST API](https://github.com/thinc-org/cugetreg-frontend/wiki/REST-API-Reference)
 - [GraphQL API](https://github.com/thinc-org/cugetreg-frontend/wiki/GraphQL-API-Reference)
+
+# Infra Reference
+
+- [Backoffice Login](https://auth.internal.cugetreg.com/)
+- [Accessing Kubernetes Cluster](https://github.com/thinc-org/cugetreg/wiki/KubeAccessHowTo)
+- [Backing-up Database](https://github.com/thinc-org/cugetreg/wiki/Backup)

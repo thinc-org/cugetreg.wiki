@@ -48,7 +48,6 @@ users:
       - --oidc-issuer-url=https://auth.internal.cugetreg.com/application/o/kube-login/
       - --oidc-client-id=3d5e451eed977426857e466a95e49c8ad67650f6
       - --oidc-extra-scope=profile
-      - --insecure-skip-tls-verify
       command: kubectl
       env: null
       provideClusterInfo: false
@@ -98,5 +97,4 @@ the cluster contains ClusterRoleBinding for those in Authentik group `cugetreg-i
 Todo
 --------------------
 
-1. Remove `insecure-skip-tls-verify` once switch to production let's encrypt
 2. Remove Let's Encrypt Staging from CGR's Server Cert Store

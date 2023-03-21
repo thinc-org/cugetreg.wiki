@@ -19,18 +19,23 @@
 
 # Prerequired
 
+โปรดติดตั้ง Tools ก่อน
+
 - [Git](https://git-scm.com/)
-- [Node.js v16](https://nodejs.org/)
+- [Node.js](https://nodejs.org/)
 - [PNPM](https://pnpm.io/)
 - [Docker](https://www.docker.com/)
 
+
 # Getting Started
 
-สำหรับผู็ที่ต้องการ contribute สามารถเริ่มได้จากการ clone repository ก่อน
+สำหรับผู็ที่ต้องการ contribute สามารถเริ่มได้จากการ clone repository ก่อน เพื่อรับ Source Code ทั้งหมดของ CU Get Reg Project
 
 ```bash
 git clone https://github.com/thinc-org/cugetreg.git
 ```
+
+ขอให้ทำการติดตั้ง node๋JS รุ่น LTS ล่าสุด
 
 จากนั้นทำการ Install dependencies ด้วย PNPM
 
@@ -38,9 +43,7 @@ git clone https://github.com/thinc-org/cugetreg.git
 pnpm install
 ```
 
-เพื่อให้เกิดปัญหาน้อยที่สุด แนะนำให้ใช้ node 16 LTS (lts/gallium)
-
-## สำหรับ MacOS 
+#### สำหรับ MacOS 
 ถ้าใครเจอ error เกี่ยวกับ `canvas` หรือ `gyp` ให้ run command ต่อไปนี้
 
 ```bash
@@ -49,25 +52,27 @@ brew install pkg-config cairo pango libpng jpeg giflib librsvg
 
 # How to run
 
-ใน Project นี้เราได้ใช้ [Nx](https://nx.dev/) เป็นเครื่องมือหลักในการจัดการ application หลาย ๆ อย่าง ทั้ง Frontend, Backend และอื่น ๆ
+ในการ Run Apps ต่างๆ เราจะใช้ [Turbo](https://turbo.build/) เป็นเครื่องมือหลักในการจัดการ application หลาย ๆ อย่าง ทั้ง Frontend, Backend และอื่น ๆ
 
-ในแต่ละ `apps` ให้ทำการสร้าง `.env.local` ก่อน โดยดูสิ่งที่ต้องใส่ได้จาก `.env.template`
+ขั้นแรกให้ทำการสร้างไฟล์ตั้งค่า (Dotenv File) ในแต่ละ Apps ที่จะใช้โดยตั้งชื่อไฟล์เป็น `.env.local` สามารถดูค่าที่ต้องใส่ได้ใน `.env.template` เช่น ถ้าจะรันแค่ Api App ก็ให้สร้างไฟล์ `apps/api/.env.local` ก่อน
 
-ถ้าต้องการ run ทุก Application ใน Workspace สามารถทำได้โดยคำสั่ง
-
-```bash
-nx run-many --target=serve --parallel
-```
-
-โดย Web Application จะรันบน [localhost:4200](http://localhost:4200) และ Backend Application จะรันบน [localhost:3333](http://localhost:3333)
-
-และถ้าต้องการ Build Docker image สามารถทำได้ด้วยคำสั่ง
+จากนั้นให้รัน App โดยใช้คำสั่ง
 
 ```bash
-nx run-many --target=docker-build --parallel
+pnpm dev --scope="<appname>"
 ```
 
-นอกจากนี้ [Nx](https://nx.dev/) ยังมี command อื่น ๆ ให้เลือกใช้อีกมาก สามารถศึกษาเพิ่มเติมได้จาก [Nx Commands](https://nx.dev/getting-started/intro)
+โดย `<appname>` ที่ใช้ได้มีดังนี้
+
+- `web`: Frontend สำหรับ CU Get Reg
+- `api`: API Backend สำหรับ CU Get Reg
+- `reg-scraper`: ตัวดึงข้อมูลจาก Reg Chula
+- `admin-web`: Frontend ระบบ Backoffice
+- `admin-api`: Backend ระบบ Backoffice
+
+โดย Web Application (`web`) เมื่อรันแล้วจะสามารถเข้าถึงได้ผ่าน Browser โดยใช้ URL [localhost:4200](http://localhost:4200) ส่วน Backend Application (`api`) จะเป็น [http://localhost:3333/_api](http://localhost:3333/_api)
+
+# Section ทั้งหมดต่อไปนี้ outdate แล้ว
 
 ## Web
 
